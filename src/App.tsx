@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
-import { about, contacts, contactUi, core, coreTitle, email, facts, nav, proof, skillsUi, stages, system, timelineUi, topics, ui, type Lang, type Logo, type Stop, type Text } from "./content";
+import { about, contacts, contactUi, core, coreTitle, email, facts, nav, proof, resume, skillsUi, stages, system, timelineUi, topics, ui, type Lang, type Logo, type Stop, type Text } from "./content";
 import { groupIds, projects, projectsUi, type GroupId, type Kind, type Step } from "./projects";
 import { Icon } from "./Icon";
 import { Brand } from "./Brand";
@@ -18,6 +18,8 @@ const picks = projects.map((p) => `#projects:has(#pick-${p.id}:checked) #see-${p
 const ways = [...contacts.slice(2, 4), { label: { en: "Email", ar: "البريد" }, value: email, href: "mailto:" + email }, contacts[1], ...contacts.slice(4)];
 const talk = topics.map((x) => `#contact:has(#ask-${x.id}:checked) #say-${x.id}{visibility:visible;--dots:dots;--pop:pop}`).join("")
   + ways.map((_, i) => `.reach:has(#way-${i}:is(:hover,:focus-visible)) .way-${i}{--lit:1}`).join("");
+/** Every download button is this same link. */
+const pdf = { href: base + resume.file, download: resume.save, type: "application/pdf", hrefLang: "en" };
 const uses = (tools: object) => Object.keys(tools).map((g) => " u-" + g).join("");
 
 export function App({ lang }: { lang: Lang }) {
@@ -28,7 +30,10 @@ export function App({ lang }: { lang: Lang }) {
       <header className="top">
         <a className="me" href="#main"><Brand /><span className="word">{say(ui.name)}</span></a>
         <nav aria-label={say(ui.menu)}>{nav.map((n) => <a key={n.id} href={"#" + n.id} className={n.id === "about" ? "extra" : undefined}>{say(n.name)}</a>)}</nav>
-        <a className="lang" href={lang === "en" ? base + "ar/" : base} lang={lang === "en" ? "ar" : "en"}>{say(ui.other)}</a>
+        <div className="side">
+          <a className="cv" {...pdf} aria-label={say(ui.getResume)}><Icon name="Download" /><span>{say(ui.resume)}</span></a>
+          <a className="lang" href={lang === "en" ? base + "ar/" : base} lang={lang === "en" ? "ar" : "en"}>{say(ui.other)}</a>
+        </div>
       </header>
       <main id="main">
         <section className="hero">
@@ -47,6 +52,7 @@ export function App({ lang }: { lang: Lang }) {
                 <a className="btn" href={"mailto:" + email} aria-label={say(ui.email)}><Icon name="Email" /></a>
                 <a className="btn plain" href={contacts[0].href} aria-label={say(contacts[0].label)}><Icon name="WhatsApp" /></a>
                 <a className="btn plain" href={contacts[2].href} aria-label={say(contacts[2].label)}><Icon name="LinkedIn" /></a>
+                <a className="btn cv" {...pdf} aria-label={say(ui.getResume)}><Icon name="Download" /><span>{say(ui.resume)}</span></a>
               </p>
             </div>
           </div>
@@ -105,6 +111,7 @@ export function App({ lang }: { lang: Lang }) {
             <Wires from={side(stages.length - 1)} to={50} />
             <p className="tip start"><b>{timelineUi.start.year}</b><span>{say(timelineUi.start.text)}</span></p>
           </div>
+          <p className="onepage"><span>{say(timelineUi.page)}</span><a className="send" {...pdf}><Icon name="Download" />{say(ui.getResume)}</a></p>
         </section>
 
         <section id="projects">
@@ -188,7 +195,10 @@ export function App({ lang }: { lang: Lang }) {
             <div className="turns">
               {topics.map((x) => (
                 <div key={x.id} id={"say-" + x.id} className="turn">
-                  <p className="bubble"><span className="typing" aria-hidden="true"><i /><i /><i /></span><span>{say(x.reply)}</span></p>
+                  <div className="says">
+                    <p className="bubble"><span className="typing" aria-hidden="true"><i /><i /><i /></span><span>{say(x.reply)}</span></p>
+                    {x.id === "cv" && <a className="file" {...pdf} aria-label={say(ui.getResume)}><i>PDF</i><b dir="ltr">{resume.save}</b><span>{say(resume.about)}</span><Icon name="Download" /></a>}
+                  </div>
                   <div className="draft">
                     <h3>{say(contactUi.draft)}</h3>
                     <p>{say(x.draft)}</p>
@@ -210,6 +220,7 @@ export function App({ lang }: { lang: Lang }) {
       <footer>
         <div className="last">
           <p>© {new Date().getFullYear()} {say(ui.name)}</p>
+          <a className="get" {...pdf}><Icon name="Download" />{say(ui.getResume)}</a>
           <a className="up" href="#main">{say(ui.up)}<i><Icon name="Up" /></i></a>
         </div>
         <p className="sign" aria-hidden="true">{say(ui.name).split(" ").map((w) => <span key={w}>{w}</span>)}</p>

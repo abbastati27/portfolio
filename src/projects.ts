@@ -8,7 +8,7 @@ const s = (en: string, ar: string, kind?: Kind): Step => ({ text: t(en, ar), kin
 /** Skill groups, by their English name in `system`. */
 export const groupIds = {
   ai: "AI and LLMs", models: "Models and frameworks", voice: "Voice AI", vision: "Documents and vision", automation: "Automation", integrations: "Integrations",
-  backend: "Backend and data", ml: "Machine learning", web: "Web and mobile", cloud: "Cloud and delivery",
+  backend: "Backend and data", ml: "Machine learning", web: "Web, mobile and desktop", cloud: "Cloud and delivery",
 } as const;
 export type GroupId = keyof typeof groupIds;
 
@@ -19,8 +19,8 @@ const own = t("My own project", "مشروع شخصي");
 export const projectsUi = {
   title: t("Projects", "المشاريع"),
   lead: t(
-    "18 systems, each built around a different engineering problem. I've left the names out, but the architecture is real. In Dubai I build with a team of six.",
-    "18 نظاماً، يدور كل منها حول مشكلة هندسية مختلفة. حذفت الأسماء، لكن البنية حقيقية. في دبي أعمل ضمن فريق من ستة.",
+    "19 systems, each built around a different engineering problem. I've left the names out, but the architecture is real. In Dubai I build with a team of six.",
+    "19 نظاماً، يدور كل منها حول مشكلة هندسية مختلفة. حذفت الأسماء، لكن البنية حقيقية. في دبي أعمل ضمن فريق من ستة.",
   ),
   filter: t("Filter by skill", "التصفية حسب المهارة"),
   all: t("All projects", "كل المشاريع"),
@@ -33,6 +33,15 @@ export const projectsUi = {
 
 /** Each flow runs from left to right. Steps in the same list happen side by side. */
 export const projects: { id: string; area: Text; name: Text; text: Text; from: Text; flow: Step[][]; tools: Partial<Record<GroupId, string[]>> }[] = [
+  {
+    id: "pc",
+    area: t("Desktop AI agent", "وكيل لسطح المكتب"),
+    name: t("Voice assistant that works on a Windows PC", "مساعد صوتي ينجز العمل على حاسوب ويندوز"),
+    text: t("In use on real websites and applications, in English and Arabic. It asks before it saves, sends or pays.", "يعمل على مواقع وتطبيقات حقيقية بالعربية والإنجليزية، ويسأل قبل أن يحفظ أو يرسل أو يدفع."),
+    from: dubai,
+    flow: [[s("Speech to text", "تحويل الكلام إلى نص", "ai")], [s("Claude picks the next step", "Claude يختار الخطوة التالية", "ai")], [s("Safety rules", "قواعد الأمان", "check")], [s("You say yes", "توافق أنت", "person")], [s("Chrome", "Chrome"), s("Excel and files", "Excel والملفات"), s("Windows programs", "برامج ويندوز")]],
+    tools: { ai: ["AI agents", "Tool calling", "MCP", "Human approval steps"], models: ["Claude"], voice: ["Live speech to text"], automation: ["Playwright"], backend: ["Python", "Node.js"], web: ["Electron"] },
+  },
   {
     id: "voice",
     area: t("Voice agent", "وكيل صوتي"),

@@ -18,6 +18,8 @@ export const ui = {
     "أتولى المسار كاملاً: أفهم المشكلة، وأصمم الحل، وأبني النظام بكامله، وأربطه بالبرامج التي تعتمد عليها الشركة.",
   ),
   email: t("Email me", "راسلني بالبريد"),
+  resume: t("Resume", "السيرة الذاتية"),
+  getResume: t("Download resume", "تحميل السيرة الذاتية"),
   photoAlt: t("Abbas Tati in a navy suit at a desk with a laptop", "عباس تاتي ببدلة كحلية على مكتب أمامه حاسوب محمول"),
   skip: t("Skip to content", "انتقل إلى المحتوى"),
   menu: t("Page sections", "أقسام الصفحة"),
@@ -30,6 +32,9 @@ export const ui = {
   ),
 };
 
+/** The resume in public/. To change it, replace that file; `save` is the name visitors get. */
+export const resume = { file: "resume.pdf", save: "Abbas-Tati-AI-Engineer-Resume.pdf", about: t("PDF, two pages", "ملف PDF من صفحتين بالإنجليزية") };
+
 export const nav = [
   { id: "skills", name: t("Skills", "المهارات") },
   { id: "experience", name: t("Experience", "الخبرة") },
@@ -39,7 +44,7 @@ export const nav = [
 ];
 
 export const proof = [
-  { value: "28", label: t("products worked on in a team of six since May 2026", "منتجاً عملت عليه ضمن فريق من ستة منذ مايو 2026") },
+  { value: "29", label: t("products worked on in a team of six since May 2026", "منتجاً عملت عليه ضمن فريق من ستة منذ مايو 2026") },
   { value: "30+", label: t("workflow automations built for government-service work", "عملية أتمتة بنيتها لأعمال الخدمات الحكومية") },
 ];
 
@@ -97,7 +102,7 @@ export const system: { part: "in" | "brain" | "out" | "base"; title: Text; group
     part: "in",
     title: t("What comes in", "ما يدخل إلى النظام"),
     groups: [
-      { name: t("Voice AI", "الصوت"), tools: ["Retell AI", "ElevenLabs", "OpenAI Realtime", "WebRTC", t("Talking avatars", "شخصيات متحدثة")] },
+      { name: t("Voice AI", "الصوت"), tools: ["Retell AI", "ElevenLabs", "OpenAI Realtime", "WebRTC", t("Live speech to text", "تحويل الكلام إلى نص لحظياً"), t("Talking avatars", "شخصيات متحدثة")] },
       { name: t("Documents and vision", "المستندات والرؤية"), tools: ["OCR", t("ID and invoice reading", "قراءة الهويات والفواتير"), t("Face matching", "مطابقة الوجوه"), t("Fake-photo detection", "كشف الصور المزيفة"), "OpenCV", "ONNX Runtime", "AWS Rekognition"] },
     ],
   },
@@ -105,7 +110,7 @@ export const system: { part: "in" | "brain" | "out" | "base"; title: Text; group
     part: "brain",
     title: t("What does the thinking", "ما يفكر ويقرر"),
     groups: [
-      { name: t("AI and LLMs", "الذكاء الاصطناعي والنماذج اللغوية"), tools: [t("AI agents", "وكلاء الذكاء الاصطناعي"), "RAG", t("Tool calling", "استدعاء الأدوات"), t("Multi-agent systems", "أنظمة متعددة الوكلاء"), t("Vector search", "البحث المتجهي"), t("Prompt engineering", "هندسة الأوامر"), t("Human approval steps", "خطوات موافقة بشرية"), t("Fine-tuning (QLoRA)", "الضبط الدقيق (QLoRA)")] },
+      { name: t("AI and LLMs", "الذكاء الاصطناعي والنماذج اللغوية"), tools: [t("AI agents", "وكلاء الذكاء الاصطناعي"), "RAG", t("Tool calling", "استدعاء الأدوات"), "MCP", t("Multi-agent systems", "أنظمة متعددة الوكلاء"), t("Vector search", "البحث المتجهي"), t("Prompt engineering", "هندسة الأوامر"), t("Human approval steps", "خطوات موافقة بشرية"), t("Fine-tuning (QLoRA)", "الضبط الدقيق (QLoRA)")] },
       { name: t("Models and frameworks", "النماذج وأطر العمل"), tools: ["Claude", "OpenAI", "Azure OpenAI", "Gemini", "DeepSeek", "Ollama", "LangChain"] },
     ],
   },
@@ -123,7 +128,7 @@ export const system: { part: "in" | "brain" | "out" | "base"; title: Text; group
     groups: [
       { name: t("Backend and data", "الخوادم والبيانات"), tools: ["Python", "SQL", "PostgreSQL", "Supabase", "FastAPI", t("REST API design", "تصميم واجهات REST"), "OAuth", t("Row-level security", "صلاحيات على مستوى الصف"), "Flask", "Node.js"] },
       { name: t("Machine learning", "التعلم الآلي"), tools: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Transformers", "NLP", "CNNs", "Pandas", "NumPy"] },
-      { name: t("Web and mobile", "الويب والجوال"), tools: ["TypeScript", "React", "React Native", "Tailwind", "Streamlit", t("Arabic interfaces", "واجهات عربية")] },
+      { name: t("Web, mobile and desktop", "الويب والجوال وسطح المكتب"), tools: ["TypeScript", "React", "React Native", "Electron", "Tailwind", "Streamlit", t("Arabic interfaces", "واجهات عربية")] },
       { name: t("Cloud and delivery", "السحابة والنشر"), tools: ["Docker", "AWS", "Cloudflare", "Git", "Linux", t("Domains and DNS", "النطاقات وDNS"), t("Email setup (SPF, DKIM, DMARC)", "إعداد البريد (SPF وDKIM وDMARC)"), "pytest", "Vitest"] },
     ],
   },
@@ -140,6 +145,7 @@ export const timelineUi = {
   work: t("Work", "العمل"),
   study: t("Study", "الدراسة"),
   start: { year: "2020", text: t("Where it started: Python and SQL", "من هنا بدأت: بايثون وSQL") },
+  page: t("Want all of this in one document?", "هل تريد كل هذا في ملف واحد؟"),
 };
 export type Stop = { title: Text; place: Text; when: Text; where: Text; logo: Logo; numbers?: { value: string; label: Text }[]; lines: { skill: Text; text: Text }[] };
 /** Newest first. Each stage pairs a job with what I studied around the same time. */
@@ -152,17 +158,17 @@ export const stages: { work: Stop; study: Stop }[] = [
       where: t("Dubai, full-time, team of 6", "دبي، دوام كامل، فريق من 6"),
       logo: { src: "logo-ess.webp" },
       numbers: [
-        { value: "28", label: t("products worked on", "منتجاً عملت عليه") },
+        { value: "29", label: t("products worked on, 24 of them now in use", "منتجاً عملت عليه، منها 24 قيد الاستخدام الآن") },
         { value: "30+", label: t("workflow automations built", "عملية أتمتة بنيتها") },
       ],
       lines: [
         { skill: t("AI agents", "الوكلاء"), text: t("Take real actions, with a person's approval before anything sensitive.", "ينفذون إجراءات فعلية بموافقة إنسان قبل أي خطوة حساسة.") },
         { skill: t("Voice AI", "الصوت"), text: t("English and Arabic assistants that speak in real time.", "مساعدات تتحدث لحظياً بالعربية والإنجليزية.") },
-        { skill: t("Document AI", "قراءة المستندات"), text: t("Reads IDs, passports, licences and invoices.", "قراءة الهويات والجوازات والرخص والفواتير.") },
-        { skill: t("Computer vision", "الرؤية الحاسوبية"), text: t("Staff attendance by face, with fake-photo checks.", "حضور الموظفين بالوجه مع كشف الصور المزيفة.") },
+        { skill: t("Document AI", "قراءة المستندات"), text: t("Reads about 15,000 IDs, licences, invoices and other files a month.", "قراءة نحو 15,000 هوية ورخصة وفاتورة وملف آخر شهرياً.") },
+        { skill: t("Computer vision", "الرؤية الحاسوبية"), text: t("Face attendance for about 500 people, with fake-photo checks.", "حضور بالوجه لنحو 500 شخص مع كشف الصور المزيفة.") },
         { skill: t("RAG", "RAG"), text: t("Answers from company documents, with sources.", "إجابات من مستندات الشركة مع مصادرها.") },
-        { skill: t("Chat agents", "وكلاء المحادثة"), text: t("WhatsApp, Telegram and web chat in one inbox.", "واتساب وتيليجرام ومحادثة الموقع في صندوق واحد.") },
-        { skill: t("Automation", "الأتمتة"), text: t("Government-service work with Power Automate Desktop and Playwright.", "أعمال الخدمات الحكومية باستخدام Power Automate Desktop وPlaywright.") },
+        { skill: t("Chat agents", "وكلاء المحادثة"), text: t("About 3,000 customer chats a month on WhatsApp, Telegram and web.", "نحو 3,000 محادثة مع العملاء شهرياً عبر واتساب وتيليجرام والموقع.") },
+        { skill: t("Automation", "الأتمتة"), text: t("Government-service work. Three automations save an estimated 20 hours a day.", "أعمال الخدمات الحكومية. توفر ثلاث عمليات أتمتة نحو 20 ساعة عمل يومياً وفق تقديري.") },
         { skill: t("Full products", "منتجات متكاملة"), text: t("Payments, e-invoicing, accounting and an ERP.", "المدفوعات والفوترة الإلكترونية والمحاسبة ونظام ERP.") },
       ],
     },
@@ -285,9 +291,9 @@ export const topics = [
   {
     id: "cv",
     name: t("Send me your CV", "أرسل لي سيرتك الذاتية"),
-    reply: t("Happy to. Tell me which role it's for and I'll send it to you.", "بكل سرور. أخبرني لأي وظيفة وسأرسلها إليك."),
-    subject: t("Your CV", "سيرتك الذاتية"),
-    draft: t("Hi Abbas, I saw your portfolio. Could you send me your CV? It's for this role: ", "مرحباً عباس، اطلعت على موقعك. هل يمكنك إرسال سيرتك الذاتية؟ الوظيفة هي: "),
+    reply: t("Here it is. If you have a role in mind, tell me about it.", "تفضل. إذا كانت لديك وظيفة مناسبة، فأخبرني عنها."),
+    subject: t("Your resume", "سيرتك الذاتية"),
+    draft: t("Hi Abbas, I read your resume and I'd like to talk to you about this role: ", "مرحباً عباس، قرأت سيرتك الذاتية وأود أن أتحدث معك عن هذه الوظيفة: "),
   },
   {
     id: "work",

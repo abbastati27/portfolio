@@ -58,6 +58,11 @@ a { color: inherit; text-underline-offset: 4px; }
 .top nav a { padding: 7px 17px; border-radius: 19px; color: #d3dcf1; font-size: 16px; font-weight: 550; line-height: 1.5; transition: color 0.2s, background 0.2s; }
 .top nav a:hover { background: rgba(142, 172, 255, 0.17); color: #fff; }
 .lang { padding: 6px 16px; border: 1.5px solid #7f9fff; border-radius: 20px; font-size: 15px; font-weight: 600; line-height: 1.6; transition: color 0.2s, background 0.2s; }
+.side { display: flex; align-items: center; gap: 10px; }
+.top .cv { display: inline-flex; align-items: center; gap: 8px; padding: 7.5px 17px 7.5px 14px; border-radius: 20px; background: linear-gradient(160deg, #3a61f7, #2546d6); color: #fff; font-size: 15px; font-weight: 650; line-height: 1.6; transition: color 0.2s, background 0.2s; }
+.top .cv:dir(rtl) { padding-inline: 14px 17px; }
+.top .cv .icon { width: 18px; height: 18px; }
+.top .cv:hover { background: #f1f4ff; color: #14235a; }
 .lang:hover { background: #e9eeff; border-color: #e9eeff; color: #14235a; }
 .me:hover { color: var(--link); }
 @supports selector(:target-current) and (scroll-target-group: auto) and (anchor-name: --a) {
@@ -146,6 +151,10 @@ h1:lang(ar) { font-size: 14.5cqw; line-height: 1.1; padding-top: 0; }
 /* The name of each icon shows under it when pointed at or reached with the keyboard. */
 .btn::after { content: attr(aria-label); position: absolute; top: calc(100% + 8px); left: 50%; translate: -50%; padding: 3px 10px; border-radius: 7px; background: #e9eeff; color: #14235a; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 .btn:is(:hover, :focus-visible)::after { opacity: 1; }
+/* The resume has its name on it, so it needs no label underneath. */
+.btn.cv { grid-auto-flow: column; align-items: center; gap: 9px; width: auto; padding-inline: 19px 24px; border-color: #6d92ff; border-radius: 28px; background: linear-gradient(160deg, #3a61f7, #2546d6); color: #fff; font-weight: 650; white-space: nowrap; }
+.btn.cv:hover { background: var(--link); color: #0a1226; }
+.btn.cv::after { content: none; }
 
 @container (max-width: 900px) {
   .stage { height: auto; }
@@ -281,6 +290,9 @@ dt { font-weight: 650; }
 .braid { --spine: 132px; --teal: #35cfc9; --bg-wire: #0a1a35; margin-top: 8px; }
 .tip { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--soft); text-align: center; }
 .tip b { padding: 5px 18px; border-radius: 99px; background: #dfe7ff; color: #10235f; font-size: 16px; line-height: 1.5; box-shadow: 0 0 34px rgba(143, 171, 255, 0.55); }
+/* The end of the path: everything above, on one page. */
+.onepage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-top: 44px; color: #cdd6ea; font-size: 19px; }
+.onepage .icon { width: 20px; height: 20px; }
 .wires { position: relative; width: var(--spine); height: 118px; margin-inline: auto; }
 .wires svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wires svg:dir(rtl) { transform: scaleX(-1); }
@@ -524,6 +536,14 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .topics input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .turns { display: grid; }
 .turn { grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr; gap: 18px; }
+.says { display: grid; gap: 8px; justify-items: start; }
+.file { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 13px; align-items: center; max-width: 100%; padding: 10px 16px 10px 10px; border: 1.5px solid rgba(170, 194, 255, 0.5); border-radius: 18px; background: #f1f4ff; color: #14235a; line-height: 1.35; text-decoration: none; transition: box-shadow 0.2s; }
+.file:dir(rtl) { padding-inline: 10px 16px; }
+.file i { grid-row: 1 / 3; display: grid; place-content: center; width: 44px; height: 50px; border-radius: 9px; background: linear-gradient(160deg, #3a61f7, #2546d6); color: #fff; font-size: 13px; font-style: normal; font-weight: 750; letter-spacing: 0.02em; }
+.file b { align-self: end; justify-self: start; font-size: 16px; font-weight: 650; }
+.file span { grid-area: 2 / 2; align-self: start; color: #46557f; font-size: 14px; }
+.file .icon { grid-area: 1 / 3 / 3; width: 24px; height: 24px; color: #2747d4; }
+.file:hover { box-shadow: 0 0 0 6px rgba(127, 159, 255, 0.28); }
 @supports selector(:has(a)) { .turn { visibility: hidden; } }
 @supports not selector(:has(a)) { .turn + .turn { display: none; } }
 .typing { position: absolute; inset-inline-start: 18px; top: 19px; display: flex; gap: 5px; opacity: 0; }
@@ -560,6 +580,7 @@ fieldset { margin: 0; padding: 0; border: 0; }
   .typing i:nth-child(2) { animation-delay: 0.1s; }
   .typing i:nth-child(3) { animation-delay: 0.2s; }
   .turn .bubble > span + span { display: block; animation: var(--pop, none) 0.35s ease-out 0.7s backwards; }
+  .file { animation: var(--pop, none) 0.35s ease-out 0.85s backwards; }
   .draft > * { animation: var(--pop, none) 0.35s ease-out 0.95s backwards; }
   .draft p::after { animation: caret 1s step-end 4; }
   @supports (animation-timeline: view()) {
@@ -604,6 +625,9 @@ footer { margin-top: clamp(64px, 7vw, 104px); padding: 22px var(--edge) 0; overf
 .last { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); }
 .last p { color: #c3cde4; font-size: 16px; }
 .up { display: inline-flex; align-items: center; gap: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.get { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.get .icon { width: 20px; height: 20px; color: var(--link); }
+.get:hover { color: var(--link); }
 .up:hover { color: var(--link); }
 .up i { display: grid; place-content: center; width: 44px; height: 44px; border: 1.5px solid #7f9fff; border-radius: 50%; transition: background 0.2s, color 0.2s, translate 0.2s; }
 .up .icon { width: 20px; height: 20px; }
@@ -616,7 +640,18 @@ footer { margin-top: clamp(64px, 7vw, 104px); padding: 22px var(--edge) 0; overf
   .top { flex-wrap: wrap; height: 106px; gap: 0; padding-block: 8px 10px; }
   .top nav { order: 3; width: 100%; justify-content: space-between; }
   .top nav a { flex: auto; padding: 7px 4px; font-size: 15px; text-align: center; }
-  .lang { padding: 4px 14px; }
+  .side { gap: 8px; }
+  .lang { padding: 5.5px 13px; }
+  .top .cv { padding: 7px 14px 7px 11px; }
+  .top .cv:dir(rtl) { padding-inline: 11px 14px; }
+  .go { flex-wrap: wrap; gap: 10px; }
+  .btn.cv { gap: 8px; padding-inline: 13px 16px; }
+  .go:lang(ar) { gap: 8px; }
+  .go:lang(ar) .btn { width: 52px; height: 52px; }
+  .go:lang(ar) .btn.cv { width: auto; font-size: 16px; }
+  .last { flex-wrap: wrap; }
+  .last p { flex: 1 1 0; }
+  .get { order: -1; flex-basis: 100%; }
   .mark { width: 40px; }
   .btn:first-child::after { left: auto; inset-inline-start: 0; translate: none; }
 }
@@ -628,8 +663,22 @@ footer { margin-top: clamp(64px, 7vw, 104px); padding: 22px var(--edge) 0; overf
   .me { gap: 0; }
   .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* Where the word "Resume" doesn't fit in the bar, its arrow stays. Arabic needs more room. */
+@media (max-width: 389.9px), (min-width: 640px) and (max-width: 939.9px) {
+  .top .cv { padding: 10px; }
+  .top .cv:dir(rtl) { padding-inline: 10px; }
+  .top .cv span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 479.9px) {
+  .top .cv:lang(ar) { padding: 10px; }
+  .top .cv:lang(ar) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 374.9px) {
   .extra { display: none; }
+  .go { gap: 7px; }
+  .btn { width: 52px; height: 52px; }
+  .btn.cv { width: auto; padding-inline: 11px 14px; font-size: 16px; }
+
 }
 
 @media (max-width: 1239.9px) {
