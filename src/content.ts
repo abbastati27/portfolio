@@ -247,6 +247,7 @@ export const about = {
     rows: [
       { name: t("Intended use", "الغرض"), text: t("Taking an idea or a business problem and turning it into a working AI system.", "أخذ فكرة أو مشكلة في العمل وتحويلها إلى نظام ذكاء اصطناعي يعمل فعلاً.") },
       { name: t("Training data", "بيانات التدريب"), text: t("Python and SQL first. Then machine learning, deep learning, language and vision. Now LLMs and generative AI.", "بايثون وSQL أولاً، ثم التعلم الآلي والتعلم العميق واللغة والرؤية، والآن النماذج اللغوية والذكاء الاصطناعي التوليدي.") },
+      { name: t("Updates", "التحديثات"), text: t("Always learning. AI tools change fast, so I keep picking up new ones instead of staying with one.", "أتعلم باستمرار. أدوات الذكاء الاصطناعي تتغير بسرعة، لذلك أواصل تعلم الجديد منها بدل الاكتفاء بأداة واحدة.") },
       { name: t("Method", "طريقة العمل"), text: t("I learn how the business works, find where AI or automation makes sense, and build it from first idea to working product.", "أفهم كيف يسير العمل، وأحدد أين يفيد الذكاء الاصطناعي أو الأتمتة، ثم أبني الحل من الفكرة الأولى إلى منتج يعمل.") },
       { name: t("Tools", "الأدوات"), text: t("Lovable and Claude help me build faster. The architecture, integrations, debugging and testing are on me.", "يساعدني Lovable وClaude على البناء أسرع. أما البنية والربط وإصلاح الأخطاء والاختبار فهي مسؤوليتي.") },
       { name: t("Best output", "أفضل ما أبنيه"), text: t("Systems that understand information, talk with people and take over manual work.", "أنظمة تفهم المعلومات وتتحدث مع الناس وتتولى العمل اليدوي.") },

@@ -499,6 +499,7 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .model header p { margin-top: 8px; color: #e0e7ff; max-width: 60ch; text-wrap: balance; }
 .model dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin-top: 22px; }
 .model dl div { padding-block: 13px; border-top: 1px solid rgba(190, 208, 255, 0.32); }
+.model dl div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .model dt { color: #cfdbff; font-size: 15px; font-weight: 600; }
 .model dd { margin-top: 3px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .model img { position: absolute; bottom: 0; inset-inline-end: 20px; width: 372px; height: calc(100% + 72px); object-fit: cover; object-position: 50% 0; }
