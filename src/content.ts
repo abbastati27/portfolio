@@ -262,7 +262,7 @@ export const about = {
     { src: "erp-talk.webp", w: 900, h: 640, at: "71% 50%", text: t("Introducing our ERP to staff", "أقدّم نظام ERP للموظفين") },
     { src: "eid-trio.webp", w: 1100, h: 762, at: "46% 20%", text: t("National Day with two colleagues", "عيد الاتحاد مع زميلين") },
     { src: "training.webp", w: 1200, h: 762, at: "66% 50%", text: t("Showing staff how a new system works", "أشرح للموظفين كيف يعمل نظام جديد") },
-    { src: "break.webp", w: 1300, h: 614, at: "76% 50%", text: t("A juice break with colleagues", "استراحة عصير مع الزملاء") },
+    { src: "break.webp", w: 1300, h: 614, at: "76% 50%", text: t("Celebrating our successful ERP launch", "نحتفل بنجاح إطلاق نظام ERP") },
     { src: "eid-office.webp", w: 1100, h: 762, at: "9% 30%", text: t("National Day at the office", "عيد الاتحاد في المكتب") },
     { src: "at-desk.webp", w: 900, h: 834, at: "36% 30%", text: t("At my desk", "على مكتبي") },
   ],
